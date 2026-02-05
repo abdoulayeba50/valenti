@@ -1,0 +1,508 @@
+/* ========================================
+   VARIABLES CSS - Palette romantique
+   ======================================== */
+:root {
+    --color-primary: #ff4d6d;
+    --color-secondary: #ff758f;
+    --color-accent: #c9184a;
+    --color-light: #ffccd5;
+    --color-dark: #590d22;
+    
+    --gradient-1: linear-gradient(135deg, #ff4d6d 0%, #c9184a 50%, #800f2f 100%);
+    --gradient-2: linear-gradient(135deg, #ff758f 0%, #ff4d6d 50%, #c9184a 100%);
+    --gradient-3: linear-gradient(135deg, #ffccd5 0%, #ff758f 50%, #ff4d6d 100%);
+    
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Lora', serif;
+    
+    --shadow-soft: 0 10px 40px rgba(255, 77, 109, 0.2);
+    --shadow-medium: 0 15px 50px rgba(255, 77, 109, 0.3);
+}
+
+/* ========================================
+   RESET & BASE
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--gradient-1);
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+    color: white;
+    overflow: hidden;
+    height: 100vh;
+    position: relative;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* ========================================
+   PARTICULES DE CŒURS EN ARRIÈRE-PLAN
+   ======================================== */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0;
+    animation: floatHeart 8s ease-in infinite;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   STRUCTURE DES ÉCRANS
+   ======================================== */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    z-index: 10;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.content {
+    text-align: center;
+    max-width: 600px;
+    padding: 40px;
+    position: relative;
+    z-index: 10;
+}
+
+/* ========================================
+   TYPOGRAPHIE
+   ======================================== */
+h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 40px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    margin-bottom: 30px;
+}
+
+p {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+em {
+    font-style: italic;
+    color: var(--color-light);
+}
+
+.highlight {
+    color: var(--color-light);
+    text-shadow: 0 0 20px rgba(255, 204, 213, 0.6);
+}
+
+/* ========================================
+   EFFET MACHINE À ÉCRIRE (ÉTAPE 1)
+   ======================================== */
+.typewriter {
+    white-space: pre-wrap;
+    overflow: hidden;
+    border-right: 3px solid var(--color-light);
+    animation: blink 0.8s step-end infinite;
+    display: inline-block;
+    min-height: 1.4em;
+}
+
+@keyframes blink {
+    0%, 50% { border-color: var(--color-light); }
+    51%, 100% { border-color: transparent; }
+}
+
+.typewriter.finished {
+    border-right: none;
+    animation: none;
+}
+
+/* ========================================
+   TEXTE ÉMOTIONNEL (ÉTAPE 2)
+   ======================================== */
+.emotion-text {
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    font-family: var(--font-display);
+    font-style: italic;
+    animation: fadeZoom 1s ease;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeZoom {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   MOMENT INTIME (ÉTAPE 3)
+   ======================================== */
+.intimate-text {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-family: var(--font-display);
+    font-style: italic;
+    margin-bottom: 50px;
+    animation: fadeZoom 1.2s ease;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.input-container label {
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.name-input {
+    width: 100%;
+    max-width: 300px;
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    font-family: var(--font-body);
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.name-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.name-input:focus {
+    outline: none;
+    border-color: var(--color-light);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 20px rgba(255, 204, 213, 0.4);
+}
+
+.personalized-text {
+    font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+    font-family: var(--font-display);
+    font-style: italic;
+    margin-top: 40px;
+    animation: fadeZoom 1s ease;
+}
+
+/* ========================================
+   QUESTION FINALE (ÉTAPE 4)
+   ======================================== */
+.final-question {
+    margin-bottom: 60px;
+    animation: fadeZoom 1.2s ease;
+}
+
+.buttons-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.no-message {
+    margin-top: 30px;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--color-light);
+    min-height: 30px;
+    animation: fadeZoom 0.5s ease;
+}
+
+/* ========================================
+   BOUTONS
+   ======================================== */
+.btn {
+    padding: 18px 45px;
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    font-family: var(--font-body);
+    font-weight: 500;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: var(--shadow-soft);
+    text-transform: none;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--shadow-medium);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ffffff 0%, #ffccd5 100%);
+    color: var(--color-accent);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #ffffff 0%, #ffccd5 100%);
+    color: var(--color-accent);
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    padding: 20px 50px;
+}
+
+.btn-no {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+/* Effet de fuite du bouton NON */
+.btn-no.escaping {
+    animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* ========================================
+   CÉLÉBRATION (ÉTAPE 5)
+   ======================================== */
+.celebration {
+    animation: fadeZoom 1.5s ease;
+}
+
+.celebration-title {
+    margin-bottom: 30px;
+}
+
+.celebration-subtitle {
+    font-size: clamp(1.2rem, 2.8vw, 1.6rem);
+    font-style: italic;
+    margin-bottom: 50px;
+    opacity: 0.95;
+}
+
+/* Confettis */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--color-light);
+    opacity: 0;
+    animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(720deg);
+    }
+}
+
+.heart-explosion {
+    position: absolute;
+    font-size: 30px;
+    animation: heartBurst 2s ease-out forwards;
+}
+
+@keyframes heartBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.5);
+    }
+}
+
+/* ========================================
+   UTILITAIRES
+   ======================================== */
+.hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+    .content {
+        padding: 30px 20px;
+    }
+    
+    .buttons-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .btn {
+        padding: 15px 35px;
+        font-size: 1rem;
+    }
+}
+
+/* ========================================
+   ANIMATIONS D'ENTRÉE
+   ======================================== */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn-primary:not(.hidden),
+.btn-secondary:not(.hidden) {
+    animation: slideInUp 0.6s ease forwards;
+}
+
+
+
+/* =========================
+   Signature de l'auteur
+========================= */
+
+.signature {
+    position: fixed;
+    bottom: 12px;
+    width: 100%;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.5px;
+    pointer-events: none; /* n'interfère pas avec les clics */
+    animation: fadeInSignature 2s ease-in-out;
+}
+
+.signature strong {
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Animation douce */
+@keyframes fadeInSignature {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un moment spécial ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Particules de cœurs en arrière-plan -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- ÉTAPE 1 : Écran d'accueil -->
+    <section class="screen active" id="screen1">
+        <div class="content">
+            <h1 class="typewriter" id="typewriterText"></h1>
+            <button class="btn btn-primary hidden" id="btn1">
+                Continuer ❤️
+            </button>
+        </div>
+    </section>
+
+    <!-- ÉTAPE 2 : Le voyage émotionnel -->
+    <section class="screen" id="screen2">
+        <div class="content">
+            <p class="emotion-text" id="emotionText"></p>
+            <button class="btn btn-primary hidden" id="btn2">
+                Continuer ✨
+            </button>
+        </div>
+    </section>
+
+    <!-- ÉTAPE 3 : Moment intime / Personnalisation -->
+    <section class="screen" id="screen3">
+        <div class="content">
+            <p class="intimate-text">
+                Si ce moment existe,<br>
+                c'est parce que <em>toi</em>, tu existes.
+            </p>
+            <div class="input-container">
+                <label for="nameInput">Écris ton prénom</label>
+                <input type="text" id="nameInput" class="name-input" placeholder="..." maxlength="20">
+                <button class="btn btn-secondary" id="btnValidate">
+                    Valider
+                </button>
+            </div>
+            <p class="personalized-text hidden" id="personalizedText"></p>
+        </div>
+    </section>
+
+    <!-- ÉTAPE 4 : La question finale -->
+    <section class="screen" id="screen4">
+        <div class="content">
+            <h2 class="final-question">
+                Veux-tu être<br>
+                <span class="highlight">ma Saint-Valentin ?</span>
+            </h2>
+            <div class="buttons-container">
+                <button class="btn btn-yes" id="btnYes">
+                    💖 OUI
+                </button>
+                <button class="btn btn-no" id="btnNo">
+                    🙃 NON
+                </button>
+            </div>
+            <p class="no-message" id="noMessage"></p>
+        </div>
+    </section>
+
+    <!-- ÉTAPE 5 : Réponse OUI -->
+    <section class="screen" id="screen5">
+        <div class="content celebration">
+            <div class="confetti-container" id="confettiContainer"></div>
+            <h2 class="celebration-title">
+                Tu viens de rendre quelqu'un<br>
+                <span class="highlight">incroyablement heureux</span> ❤️
+            </h2>
+            <p class="celebration-subtitle">
+                Rendez-vous pour une Saint-Valentin inoubliable…
+            </p>
+            <button class="btn btn-primary" id="btnRestart">
+                Revoir notre moment 💞
+            </button>
+        </div>
+    </section>
+
+<footer class="signature">
+    <span>Fait avec ❤️ par</span>
+    <strong>Abdoulaye Ba</strong>
+</footer>
+    <script src="script.js"></script>
+</body>
+</html>
